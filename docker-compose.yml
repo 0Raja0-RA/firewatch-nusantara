@@ -1,0 +1,63 @@
+x-airflow: &airflow
+  image: firewatch-airflow:latest
+  user: "${AIRFLOW_UID:-50000}:0"
+  env_file: .env
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-firewatch-lokal}
+    AIRFLOW__WEBSERVER__WORKERS: "2"
+    PYTHONPATH: /opt/firewatch
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - ./logs:/opt/airflow/logs
+    - ./src:/opt/firewatch/src:ro
+    - ./sql:/opt/firewatch/sql:ro
+    - ./scripts:/opt/firewatch/scripts:ro
+    - ./data:/opt/firewatch/data
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow  # hanya untuk metadata Airflow di lab lokal
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow-init:
+    <<: *airflow
+    build: .  # satu service saja yang build, lainnya memakai image yang sama
+    command:
+      - bash
+      - -c
+      - >
+        airflow db migrate &&
+        airflow users create --username airflow --password airflow
+        --firstname Fire --lastname Watch --role Admin --email admin@example.com
+
+  airflow-webserver:
+    <<: *airflow
+    command: webserver
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
