@@ -20,7 +20,10 @@ def main():
     args = parser.parse_args()
 
     con = duckdb.connect(str(DATA / "warehouse" / "firewatch.duckdb"), read_only=True)
-    one = lambda sql, *p: con.execute(sql, list(p)).fetchone()
+
+    def one(sql, *p):
+        return con.execute(sql, list(p)).fetchone()
+
 
     row = one("SELECT hotspot_count, region_key FROM v_weekly_region "
               "WHERE region_name = ? AND week_start = ?", args.region, args.week)

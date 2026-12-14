@@ -35,9 +35,9 @@ def build(data_dir=Path("data")):
     )
     processed = data_dir / "processed"
     for view, name in [("src_hotspot", "hotspot"), ("src_alert", "forest_alert")]:
+        column = "acq_date" if name == "hotspot" else "alert_date"
         con.execute(
-            f"CREATE TEMP VIEW {view} AS SELECT * REPLACE "
-            f"({'CAST(acq_date AS DATE) AS acq_date' if name == 'hotspot' else 'CAST(alert_date AS DATE) AS alert_date'}) "
+            f"CREATE TEMP VIEW {view} AS SELECT * REPLACE (CAST({column} AS DATE) AS {column}) "
             f"FROM read_parquet('{processed / name}.parquet')"
         )
     con.execute(SCHEMA_SQL.read_text())
