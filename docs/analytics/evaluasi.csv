@@ -1,0 +1,7 @@
+model,MAE_validasi,RMSE_validasi,MAE_uji,RMSE_uji
+Baseline: sama dengan minggu lalu,3.298,26.118,15.057,118.389
+Baseline: rata-rata musiman,5.393,34.833,22.019,191.465
+"Gradient boosting, loss Poisson",3.01,20.247,19.514,179.801
+"Gradient boosting, skala log",2.464,19.548,22.035,200.202
+"Gradient boosting, selisih minggu lalu",2.625,20.882,17.816,145.753
+Model terpilih tanpa fitur alert,2.484,19.51,22.159,200.92

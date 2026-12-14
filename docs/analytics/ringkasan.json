@@ -1,0 +1,287 @@
+{
+  "periode": [
+    "2023-01-02",
+    "2026-12-07"
+  ],
+  "eda": {
+    "total_hotspot": 1077358,
+    "per_tahun": {
+      "2023": 233545,
+      "2024": 100442,
+      "2025": 81454,
+      "2026": 661917
+    },
+    "puncak_minggu": "2026-10-05",
+    "puncak_jumlah": 63902,
+    "top_kabupaten": {
+      "Merauke": 95250,
+      "Ketapang": 58795,
+      "Ogan Komering Ilir": 46028,
+      "Pulang Pisau": 38925,
+      "Seruyan": 33138,
+      "Kapuas": 32067,
+      "Kotawaringin Timur": 29393,
+      "Katingan": 20962,
+      "Sanggau": 17407,
+      "Kota Palangka Raya": 16440
+    },
+    "porsi_top10": 0.361
+  },
+  "korelasi_lag": [
+    {
+      "lag_minggu": -4,
+      "korelasi_mentah": 0.3163,
+      "korelasi_setelah_musim_dibuang": 0.1538
+    },
+    {
+      "lag_minggu": -3,
+      "korelasi_mentah": 0.3256,
+      "korelasi_setelah_musim_dibuang": 0.1499
+    },
+    {
+      "lag_minggu": -2,
+      "korelasi_mentah": 0.3353,
+      "korelasi_setelah_musim_dibuang": 0.1534
+    },
+    {
+      "lag_minggu": -1,
+      "korelasi_mentah": 0.352,
+      "korelasi_setelah_musim_dibuang": 0.176
+    },
+    {
+      "lag_minggu": 0,
+      "korelasi_mentah": 0.3894,
+      "korelasi_setelah_musim_dibuang": 0.2596
+    },
+    {
+      "lag_minggu": 1,
+      "korelasi_mentah": 0.3757,
+      "korelasi_setelah_musim_dibuang": 0.2163
+    },
+    {
+      "lag_minggu": 2,
+      "korelasi_mentah": 0.3667,
+      "korelasi_setelah_musim_dibuang": 0.1883
+    },
+    {
+      "lag_minggu": 3,
+      "korelasi_mentah": 0.3649,
+      "korelasi_setelah_musim_dibuang": 0.183
+    },
+    {
+      "lag_minggu": 4,
+      "korelasi_mentah": 0.3658,
+      "korelasi_setelah_musim_dibuang": 0.1903
+    },
+    {
+      "lag_minggu": 5,
+      "korelasi_mentah": 0.3654,
+      "korelasi_setelah_musim_dibuang": 0.1947
+    },
+    {
+      "lag_minggu": 6,
+      "korelasi_mentah": 0.3579,
+      "korelasi_setelah_musim_dibuang": 0.187
+    },
+    {
+      "lag_minggu": 7,
+      "korelasi_mentah": 0.3495,
+      "korelasi_setelah_musim_dibuang": 0.1795
+    },
+    {
+      "lag_minggu": 8,
+      "korelasi_mentah": 0.339,
+      "korelasi_setelah_musim_dibuang": 0.1688
+    }
+  ],
+  "forecast": {
+    "model_terpilih": "Gradient boosting, skala log",
+    "evaluasi": [
+      {
+        "model": "Baseline: sama dengan minggu lalu",
+        "MAE_validasi": 3.298,
+        "RMSE_validasi": 26.118,
+        "MAE_uji": 15.057,
+        "RMSE_uji": 118.389
+      },
+      {
+        "model": "Baseline: rata-rata musiman",
+        "MAE_validasi": 5.393,
+        "RMSE_validasi": 34.833,
+        "MAE_uji": 22.019,
+        "RMSE_uji": 191.465
+      },
+      {
+        "model": "Gradient boosting, loss Poisson",
+        "MAE_validasi": 3.01,
+        "RMSE_validasi": 20.247,
+        "MAE_uji": 19.514,
+        "RMSE_uji": 179.801
+      },
+      {
+        "model": "Gradient boosting, skala log",
+        "MAE_validasi": 2.464,
+        "RMSE_validasi": 19.548,
+        "MAE_uji": 22.035,
+        "RMSE_uji": 200.202
+      },
+      {
+        "model": "Gradient boosting, selisih minggu lalu",
+        "MAE_validasi": 2.625,
+        "RMSE_validasi": 20.882,
+        "MAE_uji": 17.816,
+        "RMSE_uji": 145.753
+      },
+      {
+        "model": "Model terpilih tanpa fitur alert",
+        "MAE_validasi": 2.484,
+        "RMSE_validasi": 19.51,
+        "MAE_uji": 22.159,
+        "RMSE_uji": 200.92
+      }
+    ],
+    "baris_latih": 78888,
+    "baris_uji": 25950
+  },
+  "minggu_depan": {
+    "minggu": "2026-12-14",
+    "teratas": [
+      {
+        "kabupaten": "Merauke",
+        "prediksi": 256.1,
+        "minggu_terakhir": 713
+      },
+      {
+        "kabupaten": "Kutai Timur",
+        "prediksi": 114.8,
+        "minggu_terakhir": 326
+      },
+      {
+        "kabupaten": "Konawe",
+        "prediksi": 59.6,
+        "minggu_terakhir": 86
+      },
+      {
+        "kabupaten": "Kutai Kartanegara",
+        "prediksi": 47.0,
+        "minggu_terakhir": 130
+      },
+      {
+        "kabupaten": "Halmahera Selatan",
+        "prediksi": 32.8,
+        "minggu_terakhir": 41
+      },
+      {
+        "kabupaten": "Luwu Timur",
+        "prediksi": 29.8,
+        "minggu_terakhir": 43
+      },
+      {
+        "kabupaten": "Morowali Utara",
+        "prediksi": 27.2,
+        "minggu_terakhir": 35
+      },
+      {
+        "kabupaten": "Banggai",
+        "prediksi": 26.9,
+        "minggu_terakhir": 44
+      },
+      {
+        "kabupaten": "Konawe Utara",
+        "prediksi": 23.3,
+        "minggu_terakhir": 43
+      },
+      {
+        "kabupaten": "Berau",
+        "prediksi": 21.4,
+        "minggu_terakhir": 35
+      }
+    ]
+  },
+  "anomali": {
+    "jumlah_anomali": 1557,
+    "kabupaten_terdampak": 259,
+    "teratas": [
+      {
+        "kabupaten": "Merauke",
+        "minggu": "2026-10-05",
+        "hotspot": 9670,
+        "baseline": 789.4,
+        "selisih": 8881,
+        "skor": 8.3
+      },
+      {
+        "kabupaten": "Merauke",
+        "minggu": "2026-09-28",
+        "hotspot": 7768,
+        "baseline": 620.3,
+        "selisih": 7148,
+        "skor": 9.5
+      },
+      {
+        "kabupaten": "Ketapang",
+        "minggu": "2026-08-31",
+        "hotspot": 6890,
+        "baseline": 329.1,
+        "selisih": 6561,
+        "skor": 19.5
+      },
+      {
+        "kabupaten": "Ketapang",
+        "minggu": "2026-08-24",
+        "hotspot": 6331,
+        "baseline": 398.3,
+        "selisih": 5933,
+        "skor": 14.5
+      },
+      {
+        "kabupaten": "Pulang Pisau",
+        "minggu": "2026-09-14",
+        "hotspot": 5881,
+        "baseline": 229.1,
+        "selisih": 5652,
+        "skor": 12.1
+      },
+      {
+        "kabupaten": "Seruyan",
+        "minggu": "2026-10-12",
+        "hotspot": 5695,
+        "baseline": 167.7,
+        "selisih": 5527,
+        "skor": 19.4
+      },
+      {
+        "kabupaten": "Merauke",
+        "minggu": "2026-09-07",
+        "hotspot": 5257,
+        "baseline": 559.2,
+        "selisih": 4698,
+        "skor": 4.8
+      },
+      {
+        "kabupaten": "Ogan Komering Ilir",
+        "minggu": "2026-10-05",
+        "hotspot": 5475,
+        "baseline": 868.4,
+        "selisih": 4607,
+        "skor": 3.6
+      },
+      {
+        "kabupaten": "Ketapang",
+        "minggu": "2026-08-17",
+        "hotspot": 4942,
+        "baseline": 410.5,
+        "selisih": 4532,
+        "skor": 10.9
+      },
+      {
+        "kabupaten": "Ketapang",
+        "minggu": "2026-09-14",
+        "hotspot": 4780,
+        "baseline": 396.1,
+        "selisih": 4384,
+        "skor": 10.1
+      }
+    ]
+  }
+}
