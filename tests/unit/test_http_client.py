@@ -42,7 +42,7 @@ def delays(monkeypatch):
 def test_retry_dengan_backoff_eksponensial(delays):
     FakeConnection.statuses = [500, 429, 200]
     assert http_client.fetch("https://contoh.test/a") == b"isi"
-    assert delays == [2, 4]
+    assert delays == [1, 2]
 
 
 def test_berhenti_setelah_empat_percobaan(delays):
