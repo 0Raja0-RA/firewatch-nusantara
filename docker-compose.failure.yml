@@ -1,0 +1,7 @@
+# Khusus demo kegagalan: GFW API key diganti nilai salah di scheduler.
+#   mulai : docker compose -f docker-compose.yml -f docker-compose.failure.yml up -d airflow-scheduler
+#   pulih : docker compose up -d airflow-scheduler
+services:
+  airflow-scheduler:
+    environment:
+      GFW_API_KEY: kunci-salah-untuk-simulasi
