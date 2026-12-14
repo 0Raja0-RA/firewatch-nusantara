@@ -52,8 +52,12 @@ set -a; . ./.env; set +a
 echo
 echo "== Status FIRMS MAP_KEY"
 curl -s -m 60 "https://firms.modaps.eosdis.nasa.gov/mapserver/mapkey_status/?MAP_KEY=${FIRMS_MAP_KEY:-}"; echo
-echo "== Validasi GFW API key"
-curl -s -m 60 "$GFW/auth/apikey/${GFW_API_KEY:-none}/validate"; echo
+echo "== Validasi GFW API key (query kecil dengan header x-api-key)"
+SQL="SELECT COUNT(*) FROM results WHERE gfw_integrated_alerts__date = '2026-08-01'"
+GEOM='{"type":"Polygon","coordinates":[[[110.3,-1.8],[110.4,-1.8],[110.4,-1.7],[110.3,-1.7],[110.3,-1.8]]]}'
+curl -s -m 90 -L -w '  HTTP %{http_code}' -X POST "$GFW/dataset/gfw_integrated_alerts/latest/query/json" \
+  -H "x-api-key: ${GFW_API_KEY:-none}" -H "Content-Type: application/json" \
+  -d "{\"sql\":\"$SQL\",\"geometry\":$GEOM}"; echo
 echo "== Isi .env (hanya nama variabel)"
 grep -o '^[A-Z_]*=' .env
 grep 'expires' .env
