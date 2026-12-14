@@ -11,6 +11,7 @@ x-airflow: &airflow
     AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-firewatch-lokal}
     AIRFLOW__WEBSERVER__WORKERS: "2"
     PYTHONPATH: /opt/firewatch
+    FIREWATCH_DIR: /opt/firewatch
   volumes:
     - ./dags:/opt/airflow/dags:ro
     - ./logs:/opt/airflow/logs
