@@ -13,6 +13,8 @@ import pendulum
 from airflow.decorators import dag, task
 from airflow.models.param import Param
 
+from src.monitoring.callbacks import run_finished, task_failed
+
 PROJECT_DIR = "/opt/firewatch"
 INITIAL_DAYS = 7  # rentang awal bila belum ada watermark
 
@@ -33,7 +35,13 @@ def _dates(params, module):
     start_date=pendulum.datetime(2026, 12, 1, tz="Asia/Jakarta"),
     catchup=False,
     max_active_runs=1,  # DuckDB dan file raw hanya boleh punya satu penulis
-    default_args={"retries": 2, "retry_delay": timedelta(minutes=1)},
+    default_args={
+        "retries": 2,
+        "retry_delay": timedelta(minutes=1),
+        "on_failure_callback": task_failed,  # alert setelah retry habis
+    },
+    on_success_callback=run_finished,  # metrik run + notifikasi
+    on_failure_callback=run_finished,
     params={
         "start": Param(None, type=["null", "string"], description="YYYY-MM-DD"),
         "end": Param(None, type=["null", "string"], description="YYYY-MM-DD"),

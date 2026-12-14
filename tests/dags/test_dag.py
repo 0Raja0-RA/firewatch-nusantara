@@ -59,3 +59,9 @@ def test_retry_dan_batas_waktu(dag):
 
 def test_parameter_boleh_dikosongkan(dag):
     assert dag.params.validate() == {"start": None, "end": None, "regions": None}
+
+
+def test_alert_dan_metrik_terpasang(dag):
+    assert all(t.on_failure_callback is not None for t in dag.tasks)
+    assert dag.on_success_callback is not None
+    assert dag.on_failure_callback is not None
