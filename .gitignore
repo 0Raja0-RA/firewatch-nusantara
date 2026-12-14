@@ -1,0 +1,14 @@
+# secret
+.env
+
+# data hasil pipeline (hanya sampel yang boleh masuk repo)
+data/*
+!data/sample/
+*.duckdb
+
+# python dan runtime
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+logs/
