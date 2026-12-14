@@ -1,0 +1,1 @@
+"""Modul validasi data."""
