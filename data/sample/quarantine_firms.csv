@@ -1,0 +1,2 @@
+latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight,type,source,ingested_at,reject_reason
+-7.42529,138.43719,331.08,0.47,0.4,2026-08-27,434,N20,VIIRS,l,2,301.48,11.11,D,0,VIIRS_NOAA20_SP,2026-12-14T15:34:45+00:00,duplikat
